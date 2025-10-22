@@ -1,18 +1,29 @@
 import { getImageUrl } from './utils.js';
 
+function Profile({person,size}){
+ 
+return(
+  <img
+    className='avatar'
+    src={getImageUrl(person.imageId)}
+    alt={person.name}
+    width={size}
+    height={size}
+  />
+);
+}
+
 export default function Gallery() {
   return (
     <div>
       <h1>Científicos Notables</h1>
       <section className="profile">
         <h2>Maria Skłodowska-Curie</h2>
-        <img
-          className="avatar"
-          src={getImageUrl('szV5sdG')}
-          alt="Maria Skłodowska-Curie"
-          width={70}
-          height={70}
-        />
+        <Profile
+      person={{ name: 'Maria Skłodowska-Curie', imageId: 'szV5sdG' }}
+      size={70}
+    />
+        
         <ul>
           <li>
             <b>Profesión: </b> 
@@ -30,13 +41,11 @@ export default function Gallery() {
       </section>
       <section className="profile">
         <h2>Katsuko Saruhashi</h2>
-        <img
-          className="avatar"
-          src={getImageUrl('YfeOqp2')}
-          alt="Katsuko Saruhashi"
-          width={70}
-          height={70}
-        />
+        
+        <Profile
+      person={{ name: 'Katsuko Saruhashi', imageId: 'YfeOqp2' }}
+      size={70}
+    />
         <ul>
           <li>
             <b>Profesión: </b> 

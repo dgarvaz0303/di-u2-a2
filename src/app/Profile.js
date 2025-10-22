@@ -1,10 +1,14 @@
 import { getImageUrl } from './utils2.js';
 
-function Avatar({ person, size }) {
+export function Avatar({ person, size }) {
+  var tamaño=""
+  if(size<90){
+    tamaño="b"
+  }
   return (
     <img
       className="avatar"
-      src={getImageUrl(person, 'b')}
+      src={getImageUrl(person, tamaño)}
       alt={person.name}
       width={size}
       height={size}
@@ -15,7 +19,7 @@ function Avatar({ person, size }) {
 export default function Profile() {
   return (
     <Avatar
-      size={40}
+      size={200}
       person={{ 
         name: 'Gregorio Y. Zara', 
         imageId: '7vQD0fP'
